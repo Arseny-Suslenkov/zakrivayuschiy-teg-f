@@ -13,4 +13,215 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--main-font);
+  font-weight: var(--main-font-weight);
+  background-image: var(--bg-image);
+  color: var(--text-color);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  background-color: var(--bg-reserve-color);
+  font-size: var(--main-font-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--content-bg-color);
+}
+
+@supports (font-variation-settings: 'wght' var(--main-font-weight)) {
+  .page {
+  font-variation-settings: 'wght' var(--main-font-weight);
+  }
+
+.content {
+  max-width: var(--content-clamp);
+  min-width: var(--content-clamp);
+  background-image: none;
+}
+
+.button {
+  background-color: inherit;
+  border: var(--border);
+  cursor: pointer;
+}
+
+.button__text {
+  font-family: var(--accent-font);
+  font-weight: var(--main-font-weight);
+  font-size: var(--reduced-font-size);
+  line-height: 90%;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.header {
+  text-align: center;
+  padding: clamp(7.625rem, 7.4489rem + 0.7512vw, 8.125rem) 0;
+  display: inherit;
+  flex-direction: inherit;
+  gap: 20px;
+  font-family: var(--accent-font);
+  font-weight: var(--main-font-weight);
+  text-transform: uppercase;
+  margin: 100px auto clamp(6.25rem, 6.294rem + -0.1878vw, 6.125rem);
+  border: var(--border);
+  background-color: var(--content-bg-color);
+}
+
+.header__logo {
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);;
+  display: block;
+  text-decoration: none;
+}
+
+.header__title {
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);;
+}
+
+.main {
+  display: inherit;
+  gap: 50px;
+  flex-direction: column;
+}
+
+.card {
+  border: var(--border);
+  background-color: var(--content-bg-color);
+}
+
+.card__title {
+  padding: 4px 10px;
+  font-weight: var(--title-font-weight);
+  font-size: var(--main-font-size);
+}
+
+@supports (font-variation-settings: 'wght' var(--title-font-weight)) {
+  .card__title {
+  font-variation-settings: 'wght' var(--title-font-weight);
+  }
+}
+
+.card__image-container {
+  position: relative;
+  mix-blend-mode: hard-light;
+}
+
+.card__image {
+  max-width: 100%;
+  object-fit: cover;
+  padding-bottom: 25px;
+  aspect-ratio: 3 / 2;
+}
+
+.card__label {
+  font-family: var(--accent-font);
+  font-weight: var(--main-font-weight);
+  font-size: var(--reduced-font-size);
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  text-shadow: 1px 1px var(--text-stoke-or-shadow);
+  opacity: 0.5;
+}
+
+@supports ((text-stroke: 1px var(--text-stoke-or-shadow)) or (-webkit-text-stroke: 1px var(--text-stoke-or-shadow))) {
+  .card__label {
+    text-shadow: none;
+    text-stroke: 0.2px var(--text-stoke-or-shadow);
+    -webkit-text-stroke: 0.2px var(--text-stoke-or-shadow);
+  }
+}
+
+.card__description {
+  padding: 0 25px 25px;
+}
+
+.card__like-container {
+  justify-self: flex-end;
+  padding-right: 25px;
+  padding-bottom: 25px;
+}
+
+.card__icon-button {
+  border: none;
+}
+
+.like-icon {
+  width: 27px;
+  height: 24px;
+}
+
+.card__like-button {
+  padding: 12.5px 37px;
+}
+
+.footer {
+  padding: 50px 100px;
+  border: none;
+  justify-items: center;
+}
+
+.footer__button {
+  display: flex;
+  gap: 8px;
+  padding: 17px 20px;
+  justify-content: center;
+  background-color: var(--content-bg-color);
+}
+
+.floppy-dialog:not([open]) {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0s;
+}
+
+.floppy-dialog {
+  appearance: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  grid-template-columns: min-content 1fr;
+  column-gap: 20px;
+  row-gap: 30px;
+  padding: 28px;
+  text-transform: uppercase;
+  align-items: center;
+  transition: opacity 1s linear;
+}
+
+.floppy-dialog::backdrop {
+  background-color: #000;
+  opacity: 75%;
+}
+
+.dialog__message {
+  font-family: var(--accent-font);
+  font-size: var(--reduced-font-size);
+  font-weight: var(--main-font-weight);
+  line-height: 150%;
+  max-width: 234px;
+  padding-top: 1px;
+}
+
+.dialog__button {
+  grid-column-start: 1;
+  grid-column-end: -1;
+  padding: 6.5px 0;
+  text-align: center;
+  text-transform: inherit;
+}
+
+@media (width <= 375.2px) {
+  .page {
+    align-items: start;
+  }
+  .footer__button {
+    flex-wrap: wrap;
+  }
+
+  .floppy-dialog {
+    min-width: calc((341 / 375) * 100vw);
+    padding: 25px 38px 30px;
+  }
 }
