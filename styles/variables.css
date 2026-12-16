@@ -1,12 +1,14 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
 :root {
-  --main-font: 'Inter', sans-serif;
-  --accent-font: 'PPressStart2P', monospace;
+  --main-font: "Inter", sans-serif;
+  --accent-font: "PPressStart2P", monospace;
   --main-font-weight: 400;
   --title-font-weight: 785;
   --text-color: #000;
-  --bg-image: repeating-linear-gradient(to right, #d3d3d3 0px 2px, transparent 2px 4px), 
-  repeating-linear-gradient(to bottom, #d3d3d3 0px 2px, transparent 2px 4px), repeating-linear-gradient(to bottom, #e7e7e7,#e7e7e7 1%, #1a1a1a);
+  --bg-image:
+    repeating-linear-gradient(to right, #d3d3d3 0px 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #d3d3d3 0px 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #e7e7e7, #e7e7e7 1%, #1a1a1a);
   --bg-reserve-color: #e7e7e7;
   --main-font-size: 1.125rem;
   --reduced-font-size: 0.875rem;
@@ -14,4 +16,8 @@
   --content-bg-color: #fff;
   --text-stoke-or-shadow: #fff;
   --border: 2px solid #000;
+  --heart-color: transparent;
+  --animation-fill-color: #ff0000;
+  --contour-color: #000;
+  --sparks-color: #ff0000;
 }

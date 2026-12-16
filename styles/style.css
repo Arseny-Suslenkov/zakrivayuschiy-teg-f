@@ -29,21 +29,49 @@
   background-color: var(--content-bg-color);
 }
 
-@supports (font-variation-settings: 'wght' var(--main-font-weight)) {
+@supports (font-variation-settings: "wght" var(--main-font-weight)) {
   .page {
-  font-variation-settings: 'wght' var(--main-font-weight);
+    font-variation-settings: "wght" var(--main-font-weight);
   }
+}
 
 .content {
-  max-width: var(--content-clamp);
-  min-width: var(--content-clamp);
+  width: var(--content-clamp);
   background-image: none;
 }
 
 .button {
-  background-color: inherit;
+  background-color: var(--content-bg-color);
   border: var(--border);
+  outline: none;
+}
+
+.button:not(.card__icon-button) {
+  transition: box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
   cursor: pointer;
+}
+
+.button:not(.card__icon-button)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(-100%);
+  transition: transform 0.5s ease-in-out;
+  background-color: var(--content-bg-color);
+  mix-blend-mode: difference;
+}
+
+.button:not(.card__icon-button):focus-visible {
+  box-shadow: 2px 2px var(--text-color);
+}
+
+.button:not(.card__icon-button):hover::after {
+  transform: translate(0%);
 }
 
 .button__text {
@@ -51,8 +79,8 @@
   font-weight: var(--main-font-weight);
   font-size: var(--reduced-font-size);
   line-height: 90%;
-  white-space: nowrap;
   align-self: flex-end;
+  position: relative;
 }
 
 .header {
@@ -64,23 +92,23 @@
   font-family: var(--accent-font);
   font-weight: var(--main-font-weight);
   text-transform: uppercase;
-  margin: 100px auto clamp(6.25rem, 6.294rem + -0.1878vw, 6.125rem);
+  margin: 99px auto 97px;
   border: var(--border);
   background-color: var(--content-bg-color);
 }
 
 .header__logo {
-  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);;
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
   display: block;
   text-decoration: none;
 }
 
 .header__title {
-  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);;
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
 }
 
-.main {
-  display: inherit;
+.cards-list {
+  display: flex;
   gap: 50px;
   flex-direction: column;
 }
@@ -96,9 +124,9 @@
   font-size: var(--main-font-size);
 }
 
-@supports (font-variation-settings: 'wght' var(--title-font-weight)) {
+@supports (font-variation-settings: "wght" var(--title-font-weight)) {
   .card__title {
-  font-variation-settings: 'wght' var(--title-font-weight);
+    font-variation-settings: "wght" var(--title-font-weight);
   }
 }
 
@@ -114,6 +142,39 @@
   aspect-ratio: 3 / 2;
 }
 
+/*Фильтры:*/
+.card__image-contrast {
+  filter: contrast(1.4) brightness(0.6);
+}
+
+.card__image-lower-saturation {
+  filter: saturate(0.9) brightness(0.8);
+}
+
+.card__image-grayscale {
+  filter: grayscale(0.9) brightness(0.7);
+}
+
+.card__image-sepia {
+  filter: sepia(0.9) brightness(0.8);
+}
+
+.card__image-brightness {
+  filter: brightness(0.9);
+}
+
+.card__image-hue-rotate {
+  filter: hue-rotate(285deg) brightness(0.7) contrast(1.1);
+}
+
+.card__image-opacity {
+  filter: opacity(0.9);
+}
+
+.card__image-higher-saturation {
+  filter: saturate(3) brightness(0.7);
+}
+
 .card__label {
   font-family: var(--accent-font);
   font-weight: var(--main-font-weight);
@@ -125,7 +186,10 @@
   opacity: 0.5;
 }
 
-@supports ((text-stroke: 1px var(--text-stoke-or-shadow)) or (-webkit-text-stroke: 1px var(--text-stoke-or-shadow))) {
+@supports (
+  (text-stroke: 1px var(--text-stoke-or-shadow)) or
+    (-webkit-text-stroke: 1px var(--text-stoke-or-shadow))
+) {
   .card__label {
     text-shadow: none;
     text-stroke: 0.2px var(--text-stoke-or-shadow);
@@ -138,26 +202,103 @@
 }
 
 .card__like-container {
+  display: flex;
+  gap: 5px;
   justify-self: flex-end;
   padding-right: 25px;
   padding-bottom: 25px;
+  padding-top: 1px;
 }
 
 .card__icon-button {
   border: none;
+  transition: outline 0.3s ease;
+  height: 35px;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  outline: 2px solid transparent;
+  padding: 0;
+}
+
+.card__icon-button:focus-visible {
+  outline: var(--border);
+}
+
+/*heart svg*/
+.core {
+  transition: fill 0.3s 0.03s linear;
+}
+
+.contour {
+  transition: fill 0.1s linear;
+}
+
+.main-body {
+  transition: fill 0.3s linear;
+}
+
+.sparks {
+  opacity: 0;
 }
 
 .like-icon {
-  width: 27px;
-  height: 24px;
+  cursor: pointer;
+}
+
+.like-icon:hover .core {
+  transition: fill 0.3s linear;
+  fill: var(--contour-color);
+}
+
+.like-icon:hover .main-body {
+  transition: fill 0.3s 0.05s linear;
+  fill: var(--contour-color);
+}
+
+.like-icon:active .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon:active .main-body {
+  transition: fill 0.3s 0.05s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .main-body {
+  transition: fill 0.3s 0.05s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .contour {
+  transition: fill 0.3s 0.06s linear;
+  fill: var(--animation-fill-color);
+}
+
+.heart {
+  transform-origin: center;
+}
+
+.like-icon.is-liked .heart {
+  animation: heart-scale 0.3s 0.1s ease-in;
+}
+
+.like-icon.is-liked .sparks {
+  animation: heart-sparks 0.3s 0.3s ease-in;
 }
 
 .card__like-button {
-  padding: 12.5px 37px;
+  padding: 6.5px;
+  width: 130px;
 }
 
 .footer {
-  padding: 50px 100px;
+  padding-top: 50px;
   border: none;
   justify-items: center;
 }
@@ -165,9 +306,14 @@
 .footer__button {
   display: flex;
   gap: 8px;
-  padding: 17px 20px;
+  padding: 16px 18px 15px;
   justify-content: center;
   background-color: var(--content-bg-color);
+  max-width: 335px;
+}
+
+.footer__text {
+  padding-bottom: 4px;
 }
 
 .floppy-dialog:not([open]) {
@@ -213,15 +359,50 @@
 }
 
 @media (width <= 375.2px) {
-  .page {
-    align-items: start;
+  .main {
+    align-self: start;
   }
   .footer__button {
     flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 18px;
+    max-width: 306px;
+  }
+
+  .footer__button svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .footer__text {
+    padding-bottom: 0;
   }
 
   .floppy-dialog {
     min-width: calc((341 / 375) * 100vw);
     padding: 25px 38px 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button:not(.card__icon-button)::after,
+  .floppy-dialog,
+  .card__icon-button,
+  .core,
+  .main-body,
+  .like-icon:hover .core,
+  .like-icon:hover .main-body,
+  .like-icon:active .core,
+  .like-icon:active .main-body,
+  .like-icon.is-liked .core,
+  .like-icon.is-liked .main-body,
+  .like-icon.is-liked .contour {
+    transition: none;
+  }
+
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks {
+    animation: none;
   }
 }
