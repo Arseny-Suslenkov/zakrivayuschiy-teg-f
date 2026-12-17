@@ -26,7 +26,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: var(--content-bg-color);
 }
 
 @supports (font-variation-settings: "wght" var(--main-font-weight)) {
