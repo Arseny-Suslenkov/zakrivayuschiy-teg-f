@@ -91,7 +91,7 @@
   font-family: var(--accent-font);
   font-weight: var(--main-font-weight);
   text-transform: uppercase;
-  margin: 99px auto 97px;
+  margin: 99px auto 96px;
   border: var(--border);
   background-color: var(--content-bg-color);
 }
@@ -137,8 +137,15 @@
 .card__image {
   max-width: 100%;
   object-fit: cover;
-  padding-bottom: 25px;
-  aspect-ratio: 3 / 2;
+  margin-bottom: 25px;
+  aspect-ratio: 1 / 1;
+  border-top: var(--border);
+  border-bottom: var(--border);
+  object-position: center;
+}
+
+.card__image-position-left {
+  object-position: left;
 }
 
 /*Фильтры:*/
@@ -174,12 +181,12 @@
   filter: saturate(3) brightness(0.7);
 }
 
-.card__label {
+.card__decoration {
   font-family: var(--accent-font);
   font-weight: var(--main-font-weight);
   font-size: var(--reduced-font-size);
   position: absolute;
-  top: 25px;
+  top: 27px;
   right: 25px;
   text-shadow: 1px 1px var(--text-stoke-or-shadow);
   opacity: 0.5;
@@ -189,10 +196,11 @@
   (text-stroke: 1px var(--text-stoke-or-shadow)) or
     (-webkit-text-stroke: 1px var(--text-stoke-or-shadow))
 ) {
-  .card__label {
+  .card__decoration {
     text-shadow: none;
-    text-stroke: 0.2px var(--text-stoke-or-shadow);
-    -webkit-text-stroke: 0.2px var(--text-stoke-or-shadow);
+    text-stroke: 1px var(--text-stoke-or-shadow);
+    -webkit-text-stroke: 1px var(--text-stoke-or-shadow);
+    paint-order: stroke fill;
   }
 }
 
@@ -296,34 +304,28 @@
   width: 130px;
 }
 
-.footer {
-  padding-top: 50px;
-  border: none;
-  justify-items: center;
-}
-
-.footer__button {
+.save-button {
   display: flex;
   gap: 8px;
   padding: 16px 18px 15px;
   justify-content: center;
   background-color: var(--content-bg-color);
-  max-width: 335px;
+  inline-size: 335px;
+  margin: 50px auto 100px;
 }
 
-.footer__floppy-image {
-  min-width: 21px;
+.save-button__floppy-image {
+  width: 21px;
   align-self: center;
 }
 
-.footer__text {
-  padding-bottom: 4px;
+.save-button__text {
+  padding-bottom: 3px;
 }
 
 .floppy-dialog:not([open]) {
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0s;
 }
 
 .floppy-dialog {
@@ -337,7 +339,6 @@
   padding: 28px;
   text-transform: uppercase;
   align-items: center;
-  transition: opacity 1s linear;
 }
 
 .floppy-dialog::backdrop {
@@ -350,7 +351,7 @@
   font-size: var(--reduced-font-size);
   font-weight: var(--main-font-weight);
   line-height: 150%;
-  max-width: 234px;
+  inline-size: 234px;
   padding-top: 1px;
 }
 
@@ -363,37 +364,41 @@
 }
 
 @media (width <= 375.2px) {
-  .main,
-  .footer {
+  .main {
     align-self: start;
   }
-  
-  .footer__button {
+
+  .save-button {
     flex-wrap: wrap;
     gap: 10px;
     padding: 15px 18px;
-    max-width: 306px;
+    max-inline-size: 306px;
   }
 
-  .footer__floppy-image {
+  .save-button__floppy-image {
     width: 28px;
     height: 28px;
   }
 
-  .footer__text {
+  .save-button__text {
     padding-bottom: 0;
   }
 
   .floppy-dialog {
-    min-width: calc((341 / 375) * 100vw);
-    padding: 25px 38px 30px;
+    min-inline-size: calc((341 / 375) * 100vw);
+    padding: 29px 38px 28px;
+    grid-template-columns: min-content calc((201 / 375) * 100vw);
+  }
+
+  .dialog__message {
+    inline-size: 202px;
+    padding-top: 0px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
   .button:not(.card__icon-button)::after,
-  .floppy-dialog,
   .card__icon-button,
   .core,
   .main-body,
