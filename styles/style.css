@@ -137,8 +137,8 @@
 .card__image {
   max-width: 100%;
   object-fit: cover;
-  margin-bottom: 25px;
-  aspect-ratio: 1 / 1;
+  margin-bottom: 21px;
+  aspect-ratio: 1 / 1.005;
   border-top: var(--border);
   border-bottom: var(--border);
   object-position: center;
@@ -361,8 +361,18 @@
 }
 
 @media (width <= 375.2px) {
+  .header {
+    margin: 100px auto 101px;
+    padding: 121px 0 119px;
+  }
+
   .main {
     align-self: start;
+  }
+
+  .card__image {
+    margin-bottom: 20px;
+    aspect-ratio: 1 / 1.01;
   }
 
   .save-button {
