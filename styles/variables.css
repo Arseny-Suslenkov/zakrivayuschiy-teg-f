@@ -14,7 +14,7 @@
   --reduced-font-size: 0.875rem;
   --content-clamp: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
   --content-bg-color: #fff;
-  --text-stoke-or-shadow: #fff;
+  --text-stroke-or-shadow: #fff;
   --border: 2px solid #000;
   --heart-color: transparent;
   --animation-fill-color: #ff0000;
