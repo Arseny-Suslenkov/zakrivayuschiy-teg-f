@@ -312,6 +312,11 @@
   max-width: 335px;
 }
 
+.footer__floppy-image {
+  min-width: 21px;
+  align-self: center;
+}
+
 .footer__text {
   padding-bottom: 4px;
 }
@@ -359,9 +364,11 @@
 }
 
 @media (width <= 375.2px) {
-  .main {
+  .main,
+  .footer {
     align-self: start;
   }
+  
   .footer__button {
     flex-wrap: wrap;
     gap: 10px;
@@ -369,7 +376,7 @@
     max-width: 306px;
   }
 
-  .footer__button svg {
+  .footer__floppy-image {
     width: 28px;
     height: 28px;
   }
