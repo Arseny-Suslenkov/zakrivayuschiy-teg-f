@@ -192,13 +192,16 @@
   opacity: 0.5;
 }
 
-@supports (((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) and (paint-order: stroke fill)) {
+@supports (
+  ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) and
+    (paint-order: stroke fill)
+) {
   .card__decoration {
     text-shadow: none;
     text-stroke: 1px var(--text-stroke-or-shadow);
     -webkit-text-stroke: 1px var(--text-stroke-or-shadow);
     paint-order: stroke fill;
-}
+  }
 }
 
 .card__description {
